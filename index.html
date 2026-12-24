@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b1c">
+  <title>斗罗 · 命运之轮｜魂师人生模拟器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="header wrap">
+    <a href="#" class="brand" aria-label="命运之轮首页"><span class="brand-mark">命</span><span>斗罗<span class="brand-dot">·</span>命运之轮<small>SOUL MASTER / LIFE SIMULATOR</small></span></a>
+    <nav><button class="nav-item active" id="homeBtn">命运轮盘</button><button class="nav-item" id="collectionBtn">人生图鉴 <span id="collectionCount">0</span></button><button class="icon-btn" id="helpBtn" aria-label="玩法说明">?</button></nav>
+  </header>
+  <main class="wrap">
+    <section class="intro"><div><div class="eyebrow"><span></span> 每一次转动，都是另一种可能</div><h1>武魂觉醒，<em>命运由此转动。</em></h1><p>生于何处，觉醒何种武魂，又将抵达怎样的终点？<br class="mobile-break">让命运落定，把余生交还给你。</p></div><div class="intro-seal" aria-hidden="true">魂<span>以凡人之躯<br>赴封神之路</span></div></section>
+    <section class="workspace">
+      <aside class="profile panel">
+        <div class="panel-title"><span>魂师档案</span><span class="tiny">SOUL PROFILE</span></div>
+        <div class="avatar" aria-hidden="true"><div class="avatar-ring"></div><span>魂</span><i>✦</i></div>
+        <label class="name-label" for="heroName">你的名字</label><div class="name-field"><input id="heroName" maxlength="12" value="无名旅人" aria-label="魂师名字"><span>✎</span></div>
+        <div class="status-line"><span class="status-dot"></span><span id="profileStatus">等待觉醒的旅人</span></div>
+        <div class="divider"></div>
+        <div id="profileFacts" class="facts"></div>
+        <div class="soul-level"><div><span>当前魂力</span><strong id="levelText">— <small>/ 99</small></strong></div><div class="bar"><i id="levelBar"></i></div><p id="levelHint">你的故事，尚未开始。</p></div>
+        <div class="ring-title">魂环印记 <span id="ringCount">0 / 9</span></div><div class="soul-rings" id="soulRings"></div>
+        <div class="quote">“没有废物的武魂，<br>只有尚未书写的命运。”</div>
+      </aside>
+      <section class="wheel-panel panel" id="wheelPanel">
+        <div class="panel-title"><span><b class="live-dot"></b> 命运轮盘</span><span class="tiny" id="stageCounter">AWAKENING · 01 / 04</span></div>
+        <div class="steps" id="steps"></div>
+        <div class="wheel-heading"><span id="stageEyebrow">第一章 · 出身</span><h2 id="wheelTitle">你将降生于何处？</h2><p id="wheelDesc">出身决定故事的起点，却不决定终点。</p></div>
+        <div class="wheel-stage">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="orbit-star star-a">✧</span><span class="orbit-star star-b">✦</span>
+          <div class="wheel-pointer" aria-hidden="true"></div><div class="wheel-rim"><div id="wheel" class="wheel"><svg id="wheelSvg" viewBox="0 0 400 400" aria-hidden="true"></svg></div><div class="wheel-hub" aria-hidden="true"><span>命</span><small>DESTINY</small></div></div>
+        </div>
+        <div class="wheel-bottom"><div id="drawResult" class="draw-result" aria-live="polite"><span>✧</span> 万千人生，静待你开启</div><button class="primary spin-btn" id="spinBtn"><span>✦</span> 转动命运之轮 <span>↗</span></button><div class="wheel-footnote"><span>◇ 每一次抽取独立随机</span><button id="oddsBtn">查看概率 ↗</button></div></div>
+      </section>
+      <aside class="right-stack">
+        <section class="panel journey"><div class="panel-title"><span>命运轨迹</span><span class="tiny">YOUR JOURNEY</span></div><div id="journeySteps"></div><div class="journey-note"><span>✧</span><p>先天决定起点<br>选择塑造人生</p></div></section>
+        <section class="tip-card"><span class="tip-symbol">☷</span><div class="eyebrow">大陆见闻 / FIELD NOTES</div><h3 id="tipTitle">每一株蓝银草，都有可能</h3><p id="tipText">普通的武魂也能走出独特的路。天赋之外，你的修炼与选择同样重要。</p><div class="tip-bottom"><span>探索你的可能性</span><span>01 — 04</span></div></section>
+      </aside>
+    </section>
+    <section class="life-panel panel" id="lifePanel" hidden>
+      <div class="life-top"><div><div class="eyebrow">THE STORY CONTINUES</div><h2>你的人生，由你续写。</h2><p id="lifeSubtitle"></p></div><span class="age-badge"><strong id="ageValue">6</strong> 岁</span></div>
+      <div class="life-grid"><div><div class="life-stats" id="lifeStats"></div><div class="timeline" id="timeline" aria-live="polite"></div></div><aside class="life-controls"><h3>选择你的修行之道</h3><div class="paths" id="paths"><button data-path="steady" class="path active">静心修炼<small>稳步成长 · 低风险</small></button><button data-path="explore" class="path">游历大陆<small>机缘更多 · 风险更高</small></button><button data-path="battle" class="path">斗魂磨砺<small>突破更快 · 消耗体魄</small></button></div><div id="choiceBox" class="choice-box" hidden></div><button class="primary" id="yearBtn">度过一年 →</button><button class="secondary" id="autoBtn">快进五年</button><button class="text-btn" id="saveBtn">↓ 导出人生记录</button><div class="save-note" id="saveNote">进度自动保存在此浏览器</div></aside></div>
+    </section>
+    <section class="ending panel" id="endingPanel" hidden></section>
+    <div class="below-line"><span>✧ 命运有千万种答案，属于你的那一种，正在路上。</span><button id="restartBtn">↻ 开启新的人生</button></div>
+  </main>
+  <footer class="wrap"><span>斗罗 · 命运之轮</span><span>同人创作 · 随机模拟 · 仅供娱乐</span><span>始于觉醒，不止于命运。</span></footer>
+  <dialog id="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" class="icon-btn" aria-label="关闭弹窗">×</button></div><div id="modalBody"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="engine.js"></script><script src="app.js"></script>
+</body>
+</html>
