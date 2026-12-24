@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241b2d">
+  <meta name="description" content="两只猫咪道长陪你认识传统八字文化。节气排盘、五行分布、十神、纳音、大运与流年，本地计算，无需注册。">
+  <title>喵灵观 · 双猫道长八字命理签</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header shell">
+    <a class="brand" href="#top"><span class="brand-seal">喵</span><span><strong>喵灵观</strong><small>双猫道长 · 八字命理签</small></span></a>
+    <nav class="nav" aria-label="主导航"><a href="#chart">八字排盘</a><a href="#reading">五行解读</a><a href="#notes">方法说明</a><button class="nav-button" id="savedBtn">我的命盘 <b id="savedMark">0</b></button></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="kicker"><span></span> 今日宜 · 整理心绪，再问前程</div>
+        <div class="hero-tag">☯ 两位小道长，今日开观啦</div>
+        <h1>知一点命理，<br><em>更懂一点自己。</em></h1>
+        <p class="hero-lede">以出生时间为坐标，排出四柱八字，观察五行气势与人生节奏。<br>一签一解，只为帮你更清楚地认识自己。</p>
+        <a class="hero-cta" href="#formTitle">开始我的八字排盘 <span>↗</span></a><div class="trust-row"><span>✦ 按节气排盘</span><span>✦ 信息不上传</span><span>✦ 文化参考</span></div>
+      </div>
+      <div class="hero-art"><img src="cat-daoist.png" alt="两只戴道冠、穿道袍的猫咪道长守护水晶球" fetchpriority="high"><div class="art-caption"><span>玄墨 <small>看四柱</small></span><span>紫虚 <small>解五行</small></span></div><div class="art-sticker">喵到，福到。<span>GOOD THINGS TAKE TIME</span></div></div>
+    </section>
+
+    <section class="shell intake-wrap" aria-labelledby="formTitle">
+      <div class="intake-card">
+        <div class="card-heading"><div><span class="eyebrow">一 · 请道长入座</span><h2 id="formTitle">填写出生信息</h2></div><span class="step-count">01 / 03</span></div>
+        <form id="birthForm" novalidate>
+          <div class="field-row two"><label>如何称呼你 <span class="optional">选填</span><input id="personName" name="personName" maxlength="20" placeholder="给自己起个可爱的名字" autocomplete="off"></label><label>大运排法<select id="gender" name="gender"><option value="female">女命 · 传统排法</option><option value="male">男命 · 传统排法</option><option value="other">不设定 · 仅看命盘与流年</option></select></label></div>
+          <fieldset><legend>出生日期（公历）</legend><div class="field-row three"><label>年<input id="birthYear" type="number" min="1900" max="2100" placeholder="1998" required></label><label>月<input id="birthMonth" type="number" min="1" max="12" placeholder="8" required></label><label>日<input id="birthDay" type="number" min="1" max="31" placeholder="18" required></label></div></fieldset>
+          <fieldset><legend>出生时间（北京时间）</legend><div class="field-row three"><label>时<input id="birthHour" type="number" min="0" max="23" placeholder="14" required></label><label>分<input id="birthMinute" type="number" min="0" max="59" placeholder="30" required></label><label>出生地（选填）<input id="birthPlace" maxlength="24" placeholder="例如：杭州"></label></div></fieldset>
+          <details class="advanced"><summary>排盘规则与高级选项 <span>＋</span></summary><label>日柱换日规则<select id="daySect"><option value="2">子正换日 · 00:00（默认）</option><option value="1">子初换日 · 23:00</option></select></label><p>按北京时间 UTC+8 输入，立春交节换年、十二节交节换月。不作真太阳时校正，出生地只作命盘备注；海外出生请先换算成北京时间。</p></details>
+          <p id="formError" class="form-error" role="alert" hidden></p><div class="hint"><span>♧</span> 出生信息仅在你的设备计算。点击收藏后，才会保存到当前浏览器。</div>
+          <button class="primary" type="submit" id="submitBtn"><span>✦</span> 请两位道长起盘 <span>→</span></button><button type="button" class="example-btn" id="exampleBtn">先看看示例命盘 →</button>
+        </form>
+      </div>
+      <aside class="ritual-note"><div class="cat-pair"><div class="cat-bubble cat-one"></div><div class="cat-bubble cat-two"></div><span>两位道长 · 一起陪你</span></div><span class="eyebrow">道长手记 / FIELD NOTE</span><h3>先认清自己，<br>再从容地出发。</h3><p>八字是一种传统文化的观察视角。我们认真排盘，也愿你把人生的主动权，留在自己手里。</p><div class="note-line">玄墨曰：慢慢来，也是向前。<br>紫虚曰：记得照顾好自己喵。</div><div class="tiny-paws" aria-hidden="true">✿ &nbsp; · &nbsp; ✿</div></aside>
+    </section>
+
+    <section class="result-shell shell" id="chart" hidden>
+      <div class="result-top"><div><div class="eyebrow">二 · 命盘已落纸</div><h2><span id="resultName">你的</span> 四柱八字</h2><p id="resultMeta"></p></div><div class="result-actions"><button class="ghost" id="saveChartBtn">♡ 收藏命盘</button><button class="ghost" id="exportBtn">↓ 导出解读</button><button class="ghost" id="printBtn">⌁ 打印</button></div></div>
+      <div class="chart-grid"><section class="pillars-card"><div class="card-heading compact"><div><span class="eyebrow">FOUR PILLARS</span><h3>四柱排盘</h3></div><span class="pillars-tip">干支 · 十神 · 藏干 · 纳音</span></div><div class="pillars" id="pillars"></div><div class="day-master" id="dayMaster"></div><div class="chart-foot" id="chartFoot"></div></section><section class="elements-card"><div class="card-heading compact"><div><span class="eyebrow">FIVE ELEMENTS</span><h3>五行分布</h3></div><span id="elementSummary" class="pillars-tip"></span></div><div class="element-bars" id="elementBars"></div><div class="balance-note" id="balanceNote"></div></section></div>
+      <div class="reading-tabs" role="tablist" aria-label="命盘解读"><button class="tab active" id="tab-overview" data-tab="overview" role="tab" aria-controls="reading">命盘总览</button><button class="tab" id="tab-career" data-tab="career" role="tab" aria-controls="reading">事业与财务</button><button class="tab" id="tab-love" data-tab="love" role="tab" aria-controls="reading">关系与情感</button><button class="tab" id="tab-year" data-tab="year" role="tab" aria-controls="reading">流年参考</button></div>
+      <div class="reading-content" id="reading" role="tabpanel" aria-labelledby="tab-overview"><div class="reading-title"><span class="reading-mark">✦</span><div><span class="eyebrow">三 · 猫道长解签</span><h2 id="readingTitle">你的底色与优势</h2></div></div><p id="readingText"></p><div class="insight-grid" id="insightGrid"></div><p class="reading-basis" id="readingBasis"></p></div>
+      <div class="luck-cycle"><div class="cycle-heading"><div><span class="eyebrow">LIFE CHAPTERS</span><h3>大运排布</h3></div><span class="cycle-tip" id="cycleTip"></span></div><p id="cycleMeta" class="cycle-meta"></p><div class="cycle-track" id="cycleTrack"></div></div>
+      <div class="result-disclaimer">☷ 本命盘内容由传统干支、五行关系与通用文化资料整理生成，不构成医疗、法律、投资、婚姻或职业决定依据。</div>
+    </section>
+
+    <section class="method shell" id="notes"><div class="method-head"><div><div class="eyebrow">ABOUT THE METHOD</div><h2>认真排盘，温柔解读。</h2></div><span class="method-seal">知命<br>自持</span></div><div class="method-grid"><article><span>01 / 历法</span><h3>按交节时刻排四柱</h3><p>立春换年，十二节换月。可选择子正或子初换日，排盘与设备所在时区无关。</p></article><article><span>02 / 解释</span><h3>把依据写在解读旁</h3><p>展示日主、十神、藏干与纳音。五行图仅统计八字表层，不以数量直接断旺衰或喜用神。</p></article><article><span>03 / 边界</span><h3>把选择留给你</h3><p>文字为规则生成的传统意象解读，不是人工批命，也无法验证或预测个人命运。</p></article></div><details class="source-details"><summary>查看计算方法与参考资料 <span>↗</span></summary><p>历法计算使用 <a href="https://github.com/6tail/lunar-javascript" target="_blank" rel="noopener noreferrer">lunar-javascript 1.7.9</a>（MIT），库文件随站点本地提供；八字、十神与大运接口参见 <a href="https://6tail.cn/calendar/api.html" target="_blank" rel="noopener noreferrer">项目官方文档</a>。已参考库内公开测试案例核对换日与四柱结果。</p><p>传统文化阅读书目：《三命通会》《滴天髓》《穷通宝鉴》。书目用于了解相关文化，不代表其中的命理主张已得到科学证实。本站未进行完整的格局、调候与喜用神判断。</p><p>时间规则：公历输入，UTC+8，不校正经度与均时差。大运采用传统性别与年干阴阳判定顺逆，起运用按分钟折算的第二流派算法。无法确认出生时间时，不建议将结果当作精确命盘。</p></details></section>
+  </main>
+  <footer class="footer shell"><span>☯ 喵灵观 <small>两只小猫，陪你看见自己。</small></span><span>传统文化体验 · 理性看待命理</span><span>愿你知命，而不困于命。</span></footer>
+  <dialog id="savedDialog"><div class="dialog-head"><h2>我的命盘</h2><button id="closeSaved" class="close">×</button></div><div id="savedList"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="vendor/lunar.js"></script><script src="fortune.js"></script><script src="app.js"></script>
+</body>
+</html>
